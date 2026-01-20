@@ -42,6 +42,13 @@
 		icon: 'OrderedListOutlined',
 		component: './TodoList',
 	},
+	{
+		path: '/product',
+		name: 'Quản lý sản phẩm',
+		icon: 'ShoppingOutlined',
+		component: './Product',
+	},
+
 
 	// DANH MUC HE THONG
 	// {
