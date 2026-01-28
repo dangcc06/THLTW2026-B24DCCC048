@@ -9,49 +9,68 @@ import {
   Popconfirm,
   message,
   Space,
+  Tag
 } from 'antd';
+import useProduct from '@/models/Product/product';
 
 const { Search } = Input;
 
+const ProductPage = () => {
+  const {
+    products,
+    addProduct,
+    updateProduct,
+    deleteProduct,
+  } = useProduct();
 
-const initialProducts = [
-  { id: 1, name: 'Laptop Dell XPS 13', price: 25000000, quantity: 10 },
-  { id: 2, name: 'iPhone 15 Pro Max', price: 30000000, quantity: 15 },
-  { id: 3, name: 'Samsung Galaxy S24', price: 22000000, quantity: 20 },
-  { id: 4, name: 'iPad Air M2', price: 18000000, quantity: 12 },
-  { id: 5, name: 'MacBook Air M3', price: 28000000, quantity: 8 },
-];
-
-const ProductPage: React.FC = () => {
-  const [products, setProducts] = useState(initialProducts);
   const [searchText, setSearchText] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEdit, setIsEdit] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<any>(null);
   const [form] = Form.useForm();
-
   
-  const handleAddProduct = () => {
+
+  // mở modal thêm
+  const openAddModal = () => {
+    setIsEdit(false);
+    setEditingProduct(null);
+    form.resetFields();
+    setIsModalOpen(true);
+  };
+
+  // mở modal sửa
+  const openEditModal = (record: any) => {
+    setIsEdit(true);
+    setEditingProduct(record);
+    setIsModalOpen(true);
+    form.setFieldsValue(record);
+  };
+
+  // thêm / sửa
+  const handleSubmit = () => {
     form.validateFields().then((values) => {
-      const newProduct = {
-        id: Date.now(),
-        ...values,
-      };
-      setProducts([...products, newProduct]);
-      message.success('Thêm sản phẩm thành công');
-      form.resetFields();
+      if (isEdit) {
+        updateProduct(editingProduct.id, values);
+        message.success('Cập nhật sản phẩm thành công');
+      } else {
+        addProduct(values);
+        message.success('Thêm sản phẩm thành công');
+      }
       setIsModalOpen(false);
+      form.resetFields();
     });
   };
 
-
-  const handleDelete = (id: number) => {
-    setProducts(products.filter((item) => item.id !== id));
-    message.success('Xóa sản phẩm thành công');
-  };
-
-  
-  const filteredProducts = products.filter((item) =>
+  // tìm kiếm
+  const filteredProducts = products.filter((item: any) =>
     item.name.toLowerCase().includes(searchText.toLowerCase()),
   );
+
+  const renderStatus = (quantity: number) => {
+  if (quantity === 0) return <Tag color="red">Hết hàng</Tag>;
+  if (quantity <= 10) return <Tag color="orange">Sắp hết</Tag>;
+  return <Tag color="green">Còn hàng</Tag>;
+  };
 
   const columns = [
     {
@@ -65,22 +84,31 @@ const ProductPage: React.FC = () => {
     {
       title: 'Giá',
       dataIndex: 'price',
-      render: (price: number) =>
-        price.toLocaleString('vi-VN') + ' ₫',
+      render: (price: number) => price.toLocaleString('vi-VN') + ' ₫',
     },
     {
       title: 'Số lượng',
       dataIndex: 'quantity',
     },
     {
+    title: 'Trạng thái',
+    render: (_: any, record: any) => renderStatus(record.quantity),
+    },
+
+    {
       title: 'Thao tác',
       render: (_: any, record: any) => (
-        <Popconfirm
-          title="Bạn có chắc chắn muốn xóa?"
-          onConfirm={() => handleDelete(record.id)}
-        >
-          <Button danger>Xóa</Button>
-        </Popconfirm>
+        <Space>
+          <Button onClick={() => openEditModal(record)}>Sửa</Button>
+          <Popconfirm
+            title="Bạn có chắc chắn muốn xóa?"
+            onConfirm={() => deleteProduct(record.id)}
+          >
+            <Button danger>Xóa</Button>
+            
+
+          </Popconfirm>
+        </Space>
       ),
     },
   ];
@@ -95,7 +123,7 @@ const ProductPage: React.FC = () => {
           allowClear
           onChange={(e) => setSearchText(e.target.value)}
         />
-        <Button type="primary" onClick={() => setIsModalOpen(true)}>
+        <Button type="primary" onClick={openAddModal}>
           Thêm sản phẩm
         </Button>
       </Space>
@@ -107,20 +135,18 @@ const ProductPage: React.FC = () => {
       />
 
       <Modal
-        title="Thêm sản phẩm mới"
+        title={isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}
         visible={isModalOpen}
-        onOk={handleAddProduct}
+        onOk={handleSubmit}
         onCancel={() => setIsModalOpen(false)}
-        okText="Thêm"
+        okText={isEdit ? 'Cập nhật' : 'Thêm'}
         cancelText="Hủy"
       >
         <Form form={form} layout="vertical">
           <Form.Item
             label="Tên sản phẩm"
             name="name"
-            rules={[
-              { required: true, message: 'Vui lòng nhập tên sản phẩm' },
-            ]}
+            rules={[{ required: true, message: 'Vui lòng nhập tên sản phẩm' }]}
           >
             <Input />
           </Form.Item>
@@ -141,11 +167,7 @@ const ProductPage: React.FC = () => {
             name="quantity"
             rules={[
               { required: true, message: 'Vui lòng nhập số lượng' },
-              {
-                type: 'number',
-                min: 1,
-                message: 'Số lượng phải là số nguyên dương',
-              },
+              { type: 'number', min: 1, message: 'Số lượng phải là số nguyên dương' },
             ]}
           >
             <InputNumber style={{ width: '100%' }} />
