@@ -60,7 +60,18 @@
 		icon: 'DashboardOutlined',
 		component: './Dashboard',
 	},
-
+	{
+  	path: '/bth1',
+  	name: 'Bài thực hành 1',
+  	icon: 'TrophyOutlined',
+  	component: './BTH1',
+	},
+	{
+  	path: '/bth2',
+  	name: 'Bài thực hành 2',
+  	icon: 'BookOutlined',
+  	component: './BTH2',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
