@@ -61,16 +61,28 @@
 		component: './Dashboard',
 	},
 	{
-  	path: '/bth1',
-  	name: 'Bài thực hành 1',
-  	icon: 'TrophyOutlined',
-  	component: './BTH1',
+		path: '/bth1',
+		name: 'Bài thực hành 1',
+		icon: 'TrophyOutlined',
+		component: './BTH1',
 	},
 	{
-  	path: '/bth2',
-  	name: 'Bài thực hành 2',
-  	icon: 'BookOutlined',
-  	component: './BTH2',
+		path: '/bth2',
+		name: 'Bài thực hành 2',
+		icon: 'BookOutlined',
+		component: './BTH2',
+	},
+	{
+		path: '/th02/bt1',
+		name: 'TH02 - Oẳn Tù Tì',
+		icon: 'TrophyOutlined',
+		component: './TH02/BT1',
+	},
+	{
+		path: '/th02/bt2',
+		name: 'TH02 - Ngân hàng câu hỏi',
+		icon: 'DatabaseOutlined',
+		component: './TH02/BT2',
 	},
 	// DANH MUC HE THONG
 	// {
