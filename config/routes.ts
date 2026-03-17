@@ -84,6 +84,37 @@
 		icon: 'DatabaseOutlined',
 		component: './TH02/BT2',
 	},
+	
+	{
+	path: '/th03/employee',
+	name: 'Quản lý nhân viên',
+	icon: 'UserOutlined',
+	component: './TH03/Employee',
+	},
+	{
+	path: '/th03/service',
+	name: 'Quản lý dịch vụ',
+	icon: 'AppstoreOutlined',
+	component: './TH03/Service',
+	},
+	{
+	path: '/th03/booking',
+	name: 'Quản lý lịch hẹn',
+	icon: 'CalendarOutlined',
+	component: './TH03/Booking',
+	},
+	{
+	path: '/th03/review',
+	name: 'Đánh giá',
+	icon: 'StarOutlined',
+	component: './TH03/Review',
+	},
+	{
+	path: '/th03/report',
+	name: 'Thống kê',
+	icon: 'BarChartOutlined',
+	component: './TH03/Report',
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',

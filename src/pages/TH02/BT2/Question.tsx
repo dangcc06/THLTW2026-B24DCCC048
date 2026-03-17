@@ -6,20 +6,20 @@ import type { Question, Subject, KnowledgeBlock } from '@/models/TH02/BT2';
 export default () => {
 	const [data, setData] = useState(getData());
 	const [open, setOpen] = useState(false);
-	const [editing, setEditing] = useState<any>(null);
+	const [editing, setEditing] = useState<Question | null>(null);
 
 	const [form] = Form.useForm();
 
-	const [subjectFilter, setSubjectFilter] = useState();
-	const [difficultyFilter, setDifficultyFilter] = useState();
-	const [blockFilter, setBlockFilter] = useState();
+	const [subjectFilter, setSubjectFilter] = useState<string | undefined>();
+	const [difficultyFilter, setDifficultyFilter] = useState<string | undefined>();
+	const [blockFilter, setBlockFilter] = useState<string | undefined>();
 
 	const filtered = useMemo(() => {
 		return data.questions.filter((q: Question) => {
 			return (
-				(!subjectFilter || q.subjectId === subjectFilter) &&
+				(!subjectFilter || String(q.subjectId) === String(subjectFilter)) &&
 				(!difficultyFilter || q.difficulty === difficultyFilter) &&
-				(!blockFilter || q.blockId === blockFilter)
+				(!blockFilter || String(q.blockId) === String(blockFilter))
 			);
 		});
 	}, [data, subjectFilter, difficultyFilter, blockFilter]);
@@ -28,7 +28,9 @@ export default () => {
 		if (editing) {
 			const newData = {
 				...data,
-				questions: data.questions.map((q: Question) => (q.id === editing.id ? { ...q, ...values } : q)),
+				questions: data.questions.map((q: Question) =>
+					q.id === editing.id ? { ...q, ...values } : q,
+				),
 			};
 
 			setData(newData);
@@ -70,7 +72,8 @@ export default () => {
 		},
 		{
 			title: 'Môn',
-			render: (_: any, r: any) => data.subjects.find((s: Subject) => s.id === r.subjectId)?.name,
+			render: (_: any, r: Question) =>
+				data.subjects.find((s: Subject) => s.id === r.subjectId)?.name,
 		},
 		{
 			title: 'Nội dung',
@@ -82,11 +85,12 @@ export default () => {
 		},
 		{
 			title: 'Khối',
-			render: (_: any, r: any) => data.blocks.find((b: KnowledgeBlock) => b.id === r.blockId)?.name,
+			render: (_: any, r: Question) =>
+				data.blocks.find((b: KnowledgeBlock) => b.id === r.blockId)?.name,
 		},
 		{
 			title: 'Thao tác',
-			render: (_: any, r: any) => (
+			render: (_: any, r: Question) => (
 				<Space>
 					<Button
 						onClick={() => {
@@ -109,11 +113,23 @@ export default () => {
 	return (
 		<>
 			<Space style={{ marginBottom: 20 }}>
-				<Button type='primary' onClick={() => setOpen(true)}>
+				<Button
+					type='primary'
+					onClick={() => {
+						setEditing(null);
+						form.resetFields();
+						setOpen(true);
+					}}
+				>
 					Thêm câu hỏi
 				</Button>
 
-				<Select placeholder='Môn học' allowClear style={{ width: 200 }} onChange={setSubjectFilter}>
+				<Select
+					placeholder='Môn học'
+					allowClear
+					style={{ width: 200 }}
+					onChange={setSubjectFilter}
+				>
 					{data.subjects.map((s: Subject) => (
 						<Select.Option key={s.id} value={s.id}>
 							{s.name}
@@ -121,14 +137,24 @@ export default () => {
 					))}
 				</Select>
 
-				<Select placeholder='Độ khó' allowClear style={{ width: 150 }} onChange={setDifficultyFilter}>
+				<Select
+					placeholder='Độ khó'
+					allowClear
+					style={{ width: 150 }}
+					onChange={setDifficultyFilter}
+				>
 					<Select.Option value='Dễ'>Dễ</Select.Option>
 					<Select.Option value='Trung bình'>Trung bình</Select.Option>
 					<Select.Option value='Khó'>Khó</Select.Option>
 					<Select.Option value='Rất khó'>Rất khó</Select.Option>
 				</Select>
 
-				<Select placeholder='Khối kiến thức' allowClear style={{ width: 200 }} onChange={setBlockFilter}>
+				<Select
+					placeholder='Khối kiến thức'
+					allowClear
+					style={{ width: 200 }}
+					onChange={setBlockFilter}
+				>
 					{data.blocks.map((b: KnowledgeBlock) => (
 						<Select.Option key={b.id} value={b.id}>
 							{b.name}
@@ -137,11 +163,24 @@ export default () => {
 				</Select>
 			</Space>
 
-			<Table rowKey='id' columns={columns} dataSource={filtered} />
+			<Table
+				rowKey='id'
+				columns={columns}
+				dataSource={[...filtered]}
+			/>
 
-			<Modal title='Câu hỏi' visible={open} onCancel={() => setOpen(false)} onOk={() => form.submit()}>
+			<Modal
+				title='Câu hỏi'
+				visible={open}
+				onCancel={() => {
+					setOpen(false);
+					setEditing(null);
+					form.resetFields();
+				}}
+				onOk={() => form.submit()}
+			>
 				<Form form={form} layout='vertical' onFinish={submit}>
-					<Form.Item name='subjectId' label='Môn học'>
+					<Form.Item name='subjectId' label='Môn học' rules={[{ required: true }]}>
 						<Select>
 							{data.subjects.map((s: Subject) => (
 								<Select.Option key={s.id} value={s.id}>
@@ -151,7 +190,7 @@ export default () => {
 						</Select>
 					</Form.Item>
 
-					<Form.Item name='blockId' label='Khối kiến thức'>
+					<Form.Item name='blockId' label='Khối kiến thức' rules={[{ required: true }]}>
 						<Select>
 							{data.blocks.map((b: KnowledgeBlock) => (
 								<Select.Option key={b.id} value={b.id}>
@@ -161,7 +200,7 @@ export default () => {
 						</Select>
 					</Form.Item>
 
-					<Form.Item name='difficulty' label='Độ khó'>
+					<Form.Item name='difficulty' label='Độ khó' rules={[{ required: true }]}>
 						<Select>
 							<Select.Option value='Dễ'>Dễ</Select.Option>
 							<Select.Option value='Trung bình'>Trung bình</Select.Option>
@@ -170,7 +209,11 @@ export default () => {
 						</Select>
 					</Form.Item>
 
-					<Form.Item name='content' label='Nội dung'>
+					<Form.Item
+						name='content'
+						label='Nội dung'
+						rules={[{ required: true, message: 'Nhập nội dung câu hỏi' }]}
+					>
 						<Input.TextArea rows={4} />
 					</Form.Item>
 				</Form>
