@@ -115,6 +115,43 @@
 	icon: 'BarChartOutlined',
 	component: './TH03/Report',
 	},
+	{
+    path: '/th04',
+    name: 'Quản lý văn bằng',
+    icon: 'BookOutlined',
+    routes: [
+      {
+        path: '/th04/registry',
+        name: 'Sổ văn bằng',
+        icon: 'DatabaseOutlined',
+        component: './TH04/RegistryBook',
+      },
+      {
+        path: '/th04/decision',
+        name: 'Quyết định',
+        icon: 'FileTextOutlined',
+        component: './TH04/Decision',
+      },
+      {
+        path: '/th04/field',
+        name: 'Cấu hình biểu mẫu',
+        icon: 'SettingOutlined',
+        component: './TH04/FieldConfig',
+      },
+      {
+        path: '/th04/diploma',
+        name: 'Văn bằng',
+        icon: 'IdcardOutlined',
+        component: './TH04/Diploma',
+      },
+      {
+        path: '/th04/search',
+        name: 'Tra cứu',
+        icon: 'SearchOutlined',
+        component: './TH04/Search',
+      },
+    	],
+  	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
