@@ -18,31 +18,140 @@
 
 	///////////////////////////////////
 	// DEFAULT MENU
+	// {
+	// 	path: '/dashboard',
+	// 	name: 'Dashboard',
+	// 	component: './TrangChu',
+	// 	icon: 'HomeOutlined',
+	// },
+	// {
+	// 	path: '/gioi-thieu',
+	// 	name: 'About',
+	// 	component: './TienIch/GioiThieu',
+	// 	hideInMenu: true,
+	// },
+	// {
+	// 	path: '/random-user',
+	// 	name: 'RandomUser',
+	// 	component: './RandomUser',
+	// 	icon: 'ArrowsAltOutlined',
+	// },
+	// {
+	// 	path: '/todo-list',
+	// 	name: 'TodoList',
+	// 	icon: 'OrderedListOutlined',
+	// 	component: './TodoList',
+	// },
+	{
+		path: '/product',
+		name: 'Quản lý sản phẩm',
+		icon: 'ShoppingOutlined',
+		component: './Product',
+	},
+	{
+		path: '/order',
+		name: 'Quản lý đơn hàng',
+		icon: 'ShoppingCartOutlined',
+		component: './Order',
+	},
 	{
 		path: '/dashboard',
-		name: 'Dashboard',
-		component: './TrangChu',
-		icon: 'HomeOutlined',
+		name: 'Thống kê',
+		icon: 'DashboardOutlined',
+		component: './Dashboard',
 	},
 	{
-		path: '/gioi-thieu',
-		name: 'About',
-		component: './TienIch/GioiThieu',
-		hideInMenu: true,
+		path: '/bth1',
+		name: 'Bài thực hành 1',
+		icon: 'TrophyOutlined',
+		component: './BTH1',
 	},
 	{
-		path: '/random-user',
-		name: 'RandomUser',
-		component: './RandomUser',
-		icon: 'ArrowsAltOutlined',
+		path: '/bth2',
+		name: 'Bài thực hành 2',
+		icon: 'BookOutlined',
+		component: './BTH2',
 	},
 	{
-		path: '/todo-list',
-		name: 'TodoList',
-		icon: 'OrderedListOutlined',
-		component: './TodoList',
+		path: '/th02/bt1',
+		name: 'TH02 - Oẳn Tù Tì',
+		icon: 'TrophyOutlined',
+		component: './TH02/BT1',
 	},
-
+	{
+		path: '/th02/bt2',
+		name: 'TH02 - Ngân hàng câu hỏi',
+		icon: 'DatabaseOutlined',
+		component: './TH02/BT2',
+	},
+	
+	{
+	path: '/th03/employee',
+	name: 'Quản lý nhân viên',
+	icon: 'UserOutlined',
+	component: './TH03/Employee',
+	},
+	{
+	path: '/th03/service',
+	name: 'Quản lý dịch vụ',
+	icon: 'AppstoreOutlined',
+	component: './TH03/Service',
+	},
+	{
+	path: '/th03/booking',
+	name: 'Quản lý lịch hẹn',
+	icon: 'CalendarOutlined',
+	component: './TH03/Booking',
+	},
+	{
+	path: '/th03/review',
+	name: 'Đánh giá',
+	icon: 'StarOutlined',
+	component: './TH03/Review',
+	},
+	{
+	path: '/th03/report',
+	name: 'Thống kê',
+	icon: 'BarChartOutlined',
+	component: './TH03/Report',
+	},
+	{
+    path: '/th04',
+    name: 'Quản lý văn bằng',
+    icon: 'BookOutlined',
+    routes: [
+      {
+        path: '/th04/registry',
+        name: 'Sổ văn bằng',
+        icon: 'DatabaseOutlined',
+        component: './TH04/RegistryBook',
+      },
+      {
+        path: '/th04/decision',
+        name: 'Quyết định',
+        icon: 'FileTextOutlined',
+        component: './TH04/Decision',
+      },
+      {
+        path: '/th04/field',
+        name: 'Cấu hình biểu mẫu',
+        icon: 'SettingOutlined',
+        component: './TH04/FieldConfig',
+      },
+      {
+        path: '/th04/diploma',
+        name: 'Văn bằng',
+        icon: 'IdcardOutlined',
+        component: './TH04/Diploma',
+      },
+      {
+        path: '/th04/search',
+        name: 'Tra cứu',
+        icon: 'SearchOutlined',
+        component: './TH04/Search',
+      },
+    	],
+  	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
