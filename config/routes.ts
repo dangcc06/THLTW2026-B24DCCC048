@@ -180,6 +180,33 @@
 			},
 		],
 	},
+	{
+		path: '/th06',
+		name: 'Lập kế hoạch du lịch',
+		icon: 'EnvironmentOutlined',
+		routes: [
+			{
+				path: '/th06/home',
+				name: 'Khám phá',
+				component: './TH06/Home',
+			},
+			{
+				path: '/th06/itinerary',
+				name: 'Lịch trình',
+				component: './TH06/Itinerary',
+			},
+			{
+				path: '/th06/budget',
+				name: 'Ngân sách',
+				component: './TH06/Budget',
+			},
+			{
+				path: '/th06/admin',
+				name: 'Quản lý',
+				component: './TH06/Admin',
+			},
+		],
+	},
 	// DANH MUC HE THONG
 	// {
 	// 	name: 'DanhMuc',
