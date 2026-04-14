@@ -1,0 +1,166 @@
+@import '~antd/es/style/themes/default';
+
+.container {
+	min-height: 100vh;
+	padding: 30px 20px;
+	background: #f5f5f5;
+
+	.header {
+		margin-bottom: 30px;
+
+		h1 {
+			margin: 0;
+			font-size: 2rem;
+
+			@media (max-width: @screen-md) {
+				font-size: 1.5rem;
+			}
+
+			@media (max-width: @screen-sm) {
+				font-size: 1.3rem;
+			}
+		}
+	}
+
+	:global(.ant-tabs) {
+		.ant-tabs-tab-btn {
+			color: #666;
+			font-weight: 500;
+		}
+
+		.ant-tabs-tab-active .ant-tabs-tab-btn {
+			color: @primary-color;
+			font-weight: 600;
+		}
+	}
+}
+
+.tabContent {
+	.actionBar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 20px;
+
+		button {
+			@media (max-width: @screen-sm) {
+				width: 100%;
+			}
+		}
+	}
+}
+
+.tableCard {
+	margin-bottom: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+	:global(.ant-table) {
+		font-size: 0.9rem;
+	}
+
+	@media (max-width: @screen-sm) {
+		:global(.ant-table) {
+			font-size: 0.8rem;
+
+			.ant-table-cell {
+				padding: 8px 12px !important;
+			}
+		}
+	}
+}
+
+.form {
+	padding: 20px 0;
+}
+
+.statsRow {
+	margin-bottom: 30px;
+
+	:global(.ant-card) {
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		transition: all 0.3s ease;
+
+		&:hover {
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+			transform: translateY(-2px);
+		}
+
+		:global(.ant-statistic-title) {
+			color: #666;
+			font-size: 0.85rem;
+		}
+
+		:global(.ant-statistic-content) {
+			color: #667eea;
+			font-weight: 700;
+			font-size: 1.8rem;
+
+			:global(.anticon) {
+				margin-right: 8px;
+				color: #764ba2;
+			}
+		}
+	}
+
+	@media (max-width: @screen-md) {
+		:global(.ant-card) {
+			:global(.ant-statistic-content) {
+				font-size: 1.4rem;
+			}
+		}
+	}
+}
+
+.chartsRow {
+	margin-bottom: 30px;
+
+	.chartCard {
+		overflow: hidden;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+		:global(.ant-card-head) {
+			background: white;
+			border-bottom: 1px solid #f0f0f0;
+
+			:global(.ant-card-head-title) {
+				font-weight: 600;
+				font-size: 1rem;
+			}
+		}
+
+		:global(.ant-card-body) {
+			padding: 20px;
+			overflow-x: auto;
+		}
+	}
+
+	@media (max-width: @screen-md) {
+		.chartCard {
+			margin-bottom: 20px;
+		}
+	}
+}
+
+.detailsRow {
+	margin-bottom: 30px;
+
+	:global(.ant-card) {
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+		:global(.ant-table) {
+			font-size: 0.9rem;
+		}
+	}
+
+	@media (max-width: @screen-md) {
+		:global(.ant-card) {
+			margin-bottom: 20px;
+		}
+	}
+}
