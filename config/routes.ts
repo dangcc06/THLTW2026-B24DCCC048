@@ -248,6 +248,38 @@
 		path: '/',
 	},
 	{
+		path: '/blog',
+		name: 'Blog',
+		icon: 'ReadOutlined',
+		routes: [
+			{
+				path: '/blog',
+				name: 'Danh sách bài viết',
+				component: './blog',
+			},
+			{
+				path: '/blog/about',
+				name: 'Giới thiệu',
+				component: './blog/about',
+			},
+			{
+				path: '/blog/manage',
+				name: 'Quản lý bài viết',
+				component: './blog/manage',
+			},
+			{
+				path: '/blog/tags',
+				name: 'Quản lý thẻ',
+				component: './blog/tags',
+			},
+			{
+				path: '/blog/:slug',
+				component: './blog/$slug',
+				hideInMenu: true,
+			},
+		],
+	},
+	{
 		path: '/403',
 		component: './exception/403/403Page',
 		layout: false,
