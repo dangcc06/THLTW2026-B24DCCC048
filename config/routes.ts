@@ -245,6 +245,28 @@
 		hideInMenu: true,
 	},
 	{
+		path: '/th09',
+		name: 'Quản lý công việc',
+		icon: 'CheckSquareOutlined',
+		routes: [
+			{
+				path: '/th09/dashboard',
+				name: 'Dashboard',
+				component: './TH09/Dashboard',
+			},
+			{
+				path: '/th09/kanban',
+				name: 'Kanban Board',
+				component: './TH09/KanbanBoard',
+			},
+			{
+				path: '/th09/tasks',
+				name: 'Danh sách Task',
+				component: './TH09/TaskList',
+			},
+		],
+	},
+	{
 		path: '/',
 	},
 	{
